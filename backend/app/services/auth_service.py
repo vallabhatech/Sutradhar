@@ -35,7 +35,7 @@ class AuthService:
         # Create audit log
         await self.audit_repo.create(
             AuditLogCreate(
-                user_id=user.id,
+                user_id=str(user.id),
                 action="USER_REGISTERED",
                 resource="users",
                 details=f"User registered with email: {user.email}",
@@ -76,7 +76,7 @@ class AuthService:
         # Create audit log
         await self.audit_repo.create(
             AuditLogCreate(
-                user_id=user.id,
+                user_id=str(user.id),
                 action="USER_LOGIN",
                 resource="auth",
                 details=f"User logged in with email: {user.email}",

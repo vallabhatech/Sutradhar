@@ -50,7 +50,7 @@ class AuditLogRepository:
         query = query.offset(skip).limit(limit).order_by(AuditLog.created_at.desc())
 
         result = await self.db.execute(query)
-        return result.scalars().all()
+        return list(result.scalars().all())
 
     async def get_recent(
         self, hours: int = 24, skip: int = 0, limit: int = 100
@@ -67,4 +67,4 @@ class AuditLogRepository:
         )
 
         result = await self.db.execute(query)
-        return result.scalars().all()
+        return list(result.scalars().all())

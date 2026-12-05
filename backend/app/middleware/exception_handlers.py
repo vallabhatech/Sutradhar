@@ -2,7 +2,7 @@ from fastapi import Request, status
 from fastapi.responses import JSONResponse
 from sqlalchemy.exc import SQLAlchemyError, IntegrityError
 from pydantic import ValidationError
-from typing import Any, Dict, Optional
+from typing import Any, Dict, Optional, cast
 import logging
 
 logger = logging.getLogger(__name__)
@@ -88,10 +88,9 @@ async def api_error_handler(request: Request, exc: APIError) -> JSONResponse:
     )
 
 
-async def validation_error_handler(
-    request: Request, exc: ValidationError
-) -> JSONResponse:
+async def validation_error_handler(request: Request, exc: Exception) -> JSONResponse:
     """Handle Pydantic validation errors."""
+    exc = cast(ValidationError, exc)
     logger.error(
         f"Validation Error: {str(exc)}",
         extra={"path": request.url.path, "method": request.method},
@@ -107,10 +106,9 @@ async def validation_error_handler(
     )
 
 
-async def sqlalchemy_error_handler(
-    request: Request, exc: SQLAlchemyError
-) -> JSONResponse:
+async def sqlalchemy_error_handler(request: Request, exc: Exception) -> JSONResponse:
     """Handle SQLAlchemy database errors."""
+    exc = cast(SQLAlchemyError, exc)
     logger.error(
         f"Database Error: {str(exc)}",
         extra={"path": request.url.path, "method": request.method},

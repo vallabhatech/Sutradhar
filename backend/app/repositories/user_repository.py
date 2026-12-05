@@ -69,7 +69,7 @@ class UserRepository:
         query = query.offset(skip).limit(limit).order_by(User.created_at.desc())
 
         result = await self.db.execute(query)
-        return result.scalars().all()
+        return list(result.scalars().all())
 
     async def update(self, user_id: str, user_data: UserUpdate) -> Optional[User]:
         """Update user information."""
@@ -110,4 +110,4 @@ class UserRepository:
             query = query.where(User.is_active == is_active)
 
         result = await self.db.execute(query)
-        return result.scalar()
+        return result.scalar_one()
