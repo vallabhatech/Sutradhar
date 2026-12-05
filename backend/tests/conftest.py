@@ -1,7 +1,13 @@
+import os
+
 import pytest
 from httpx import AsyncClient
 from sqlalchemy.ext.asyncio import create_async_engine, AsyncSession, async_sessionmaker
 from sqlalchemy.orm import declarative_base
+
+# These values allow importing the app in tests without production secrets.
+os.environ.setdefault("DATABASE_URL", "sqlite+aiosqlite:///:memory:")
+os.environ.setdefault("SECRET_KEY", "test-only-secret-key-not-for-production")
 
 from app.main import app
 from app.database.session import get_db, Base

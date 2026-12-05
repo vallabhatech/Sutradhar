@@ -13,14 +13,15 @@ async def init_db():
         async with session.begin():
             # Create all tables
             await session.run_sync(Base.metadata.create_all)
-            
+
             # Check if admin user exists
             from sqlalchemy import select
+
             result = await session.execute(
                 select(User).where(User.email == "admin@sutradhar.com")
             )
             admin_user = result.scalar_one_or_none()
-            
+
             if not admin_user:
                 # Create default admin user
                 admin = User(
@@ -30,23 +31,24 @@ async def init_db():
                     hashed_password=get_password_hash("admin123"),
                     is_active=True,
                     is_admin=True,
-                    role="ADMIN"
+                    role="ADMIN",
                 )
                 session.add(admin)
                 await session.flush()
-                
+
                 # Create audit log for admin creation
                 audit_log = AuditLog(
                     user_id=admin.id,
                     action="USER_CREATED",
                     resource="users",
-                    details="Default admin user created during initialization"
+                    details="Default admin user created during initialization",
                 )
                 session.add(audit_log)
-            
+
             await session.commit()
 
 
 if __name__ == "__main__":
     import asyncio
+
     asyncio.run(init_db())

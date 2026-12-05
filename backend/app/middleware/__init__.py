@@ -8,7 +8,7 @@ from app.middleware.exception_handlers import (
     api_error_handler,
     validation_error_handler,
     sqlalchemy_error_handler,
-    general_exception_handler
+    general_exception_handler,
 )
 
 __all__ = [
@@ -21,5 +21,5 @@ __all__ = [
     "api_error_handler",
     "validation_error_handler",
     "sqlalchemy_error_handler",
-    "general_exception_handler"
+    "general_exception_handler",
 ]

@@ -6,13 +6,9 @@ from app.schemas.user import (
     UserResponse,
     UserInDB,
     Token,
-    TokenPayload
+    TokenPayload,
 )
-from app.schemas.audit_log import (
-    AuditLogBase,
-    AuditLogCreate,
-    AuditLogResponse
-)
+from app.schemas.audit_log import AuditLogBase, AuditLogCreate, AuditLogResponse
 
 __all__ = [
     "UserBase",
@@ -25,5 +21,5 @@ __all__ = [
     "TokenPayload",
     "AuditLogBase",
     "AuditLogCreate",
-    "AuditLogResponse"
+    "AuditLogResponse",
 ]
