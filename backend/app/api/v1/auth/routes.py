@@ -3,7 +3,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.database.session import get_db
 from app.services.auth_service import AuthService
 from app.schemas.user import UserCreate, UserLogin, Token
-from app.api.v1.auth.dependencies import get_current_user, get_current_active_user
+from app.api.v1.auth.dependencies import get_current_active_user
 
 router = APIRouter()
 

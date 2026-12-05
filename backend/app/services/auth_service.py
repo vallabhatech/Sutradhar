@@ -4,6 +4,7 @@ from typing import Optional
 from app.repositories.user_repository import UserRepository
 from app.repositories.audit_log_repository import AuditLogRepository
 from app.schemas.user import UserCreate, UserLogin, Token, UserResponse
+from app.schemas.audit_log import AuditLogCreate
 from app.core.security import verify_password, create_access_token
 from app.core.config import settings
 

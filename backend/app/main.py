@@ -1,11 +1,10 @@
-from fastapi import FastAPI, Request
+from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.exceptions import RequestValidationError
 from sqlalchemy.exc import SQLAlchemyError
 from app.core.config import settings
 from app.api.v1 import api_router
 from app.middleware import (
-    api_error_handler,
     validation_error_handler,
     sqlalchemy_error_handler,
     general_exception_handler,

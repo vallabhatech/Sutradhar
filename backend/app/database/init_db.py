@@ -1,4 +1,3 @@
-from sqlalchemy.ext.asyncio import AsyncSession
 from app.database.session import AsyncSessionLocal
 from app.database.models import User, AuditLog
 from app.database.base import Base

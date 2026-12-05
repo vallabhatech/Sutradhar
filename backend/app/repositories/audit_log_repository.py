@@ -1,5 +1,5 @@
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy import select, and_
+from sqlalchemy import select
 from typing import List, Optional
 from datetime import datetime, timedelta
 from app.database.models.audit_log import AuditLog
@@ -56,8 +56,6 @@ class AuditLogRepository:
         self, hours: int = 24, skip: int = 0, limit: int = 100
     ) -> List[AuditLog]:
         """Get audit logs from the last N hours."""
-        from datetime import datetime, timedelta
-
         cutoff_time = datetime.utcnow() - timedelta(hours=hours)
 
         query = (
