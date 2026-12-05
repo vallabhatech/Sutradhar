@@ -6,24 +6,28 @@ from app.database.models.user import UserRole
 
 class UserBase(BaseModel):
     """Base user schema."""
+
     email: EmailStr
     full_name: str = Field(..., min_length=1, max_length=255)
 
 
 class UserCreate(UserBase):
     """Schema for user registration."""
+
     password: str = Field(..., min_length=8, max_length=100)
     role: Optional[str] = Field(default=UserRole.VIEWER.value, description="User role")
 
 
 class UserLogin(BaseModel):
     """Schema for user login."""
+
     email: EmailStr
     password: str
 
 
 class UserUpdate(BaseModel):
     """Schema for user update."""
+
     full_name: Optional[str] = Field(None, min_length=1, max_length=255)
     email: Optional[EmailStr] = None
     role: Optional[str] = None
@@ -32,8 +36,9 @@ class UserUpdate(BaseModel):
 
 class UserResponse(BaseModel):
     """Schema for user response."""
+
     model_config = ConfigDict(from_attributes=True)
-    
+
     id: str
     uuid: str
     email: str
@@ -47,11 +52,13 @@ class UserResponse(BaseModel):
 
 class UserInDB(UserResponse):
     """Schema for user in database (includes hashed password)."""
+
     hashed_password: str
 
 
 class Token(BaseModel):
     """Schema for JWT token response."""
+
     access_token: str
     token_type: str = "bearer"
     user: UserResponse
@@ -59,6 +66,7 @@ class Token(BaseModel):
 
 class TokenPayload(BaseModel):
     """Schema for JWT token payload."""
+
     sub: str  # user id
     exp: int  # expiration time
     role: str  # user role

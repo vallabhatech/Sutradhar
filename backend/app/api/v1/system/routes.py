@@ -8,11 +8,7 @@ async def health_check():
     """
     System health check endpoint.
     """
-    return {
-        "status": "healthy",
-        "service": "sutradhar-api",
-        "version": "1.0.0"
-    }
+    return {"status": "healthy", "service": "sutradhar-api", "version": "1.0.0"}
 
 
 @router.get("/info")
@@ -24,5 +20,5 @@ async def system_info():
         "name": "Sutradhar",
         "description": "AI-powered financial intelligence platform",
         "version": "1.0.0",
-        "status": "operational"
+        "status": "operational",
     }

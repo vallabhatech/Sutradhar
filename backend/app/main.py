@@ -1,14 +1,13 @@
-from fastapi import FastAPI, Request
+from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.exceptions import RequestValidationError
 from sqlalchemy.exc import SQLAlchemyError
 from app.core.config import settings
 from app.api.v1 import api_router
 from app.middleware import (
-    api_error_handler,
     validation_error_handler,
     sqlalchemy_error_handler,
-    general_exception_handler
+    general_exception_handler,
 )
 from app.core.logging_config import setup_logging
 import logging
@@ -60,11 +59,7 @@ async def health_check():
     """
     Health check endpoint to verify service status.
     """
-    return {
-        "status": "healthy",
-        "service": "sutradhar-api",
-        "version": "1.0.0"
-    }
+    return {"status": "healthy", "service": "sutradhar-api", "version": "1.0.0"}
 
 
 @app.get("/")
@@ -76,5 +71,5 @@ async def root():
         "message": "Sutradhar API",
         "version": "1.0.0",
         "docs": "/docs",
-        "api_v1": "/api/v1"
+        "api_v1": "/api/v1",
     }

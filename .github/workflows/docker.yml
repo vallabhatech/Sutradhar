@@ -23,6 +23,8 @@ jobs:
         run: |
           docker build -t sutradhar-frontend:latest ./frontend
       
-      - name: Test docker-compose
-        run: |
-          docker-compose build
+      - name: Test Docker Compose
+        env:
+          POSTGRES_PASSWORD: ci-test-password
+          SECRET_KEY: ci-test-secret-key
+        run: docker compose build

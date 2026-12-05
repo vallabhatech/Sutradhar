@@ -49,13 +49,11 @@ export const apiClient = {
   ): Promise<T> {
     const token = authStorage.getToken();
     
-    const headers: HeadersInit = {
-      'Content-Type': 'application/json',
-      ...options.headers,
-    };
+    const headers = new Headers(options.headers);
+    headers.set('Content-Type', 'application/json');
 
     if (token) {
-      headers['Authorization'] = `Bearer ${token}`;
+      headers.set('Authorization', `Bearer ${token}`);
     }
 
     const response = await fetch(`${API_URL}${endpoint}`, {
@@ -72,24 +70,24 @@ export const apiClient = {
   },
 
   get: <T>(endpoint: string): Promise<T> => {
-    return this.request<T>(endpoint, { method: 'GET' });
+    return apiClient.request<T>(endpoint, { method: 'GET' });
   },
 
   post: <T>(endpoint: string, data: any): Promise<T> => {
-    return this.request<T>(endpoint, {
+    return apiClient.request<T>(endpoint, {
       method: 'POST',
       body: JSON.stringify(data),
     });
   },
 
   patch: <T>(endpoint: string, data: any): Promise<T> => {
-    return this.request<T>(endpoint, {
+    return apiClient.request<T>(endpoint, {
       method: 'PATCH',
       body: JSON.stringify(data),
     });
   },
 
   delete: <T>(endpoint: string): Promise<T> => {
-    return this.request<T>(endpoint, { method: 'DELETE' });
+    return apiClient.request<T>(endpoint, { method: 'DELETE' });
   },
 };
